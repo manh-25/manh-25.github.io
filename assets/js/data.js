@@ -13,8 +13,8 @@ const SITE = {
   photo: "assets/img/profile.jpg",
 
   bio: [
-    "I build deep learning models for <strong>biological sequences</strong> and <strong>speech</strong>. At AiTA Lab, FPT University, I work with DNA and protein foundation models on splice-site prediction and missense-variant pathogenicity, and with self-supervised speech encoders on speaker verification for Vietnamese, a tonal language.",
-    "I got into research through biomedicine. In high school I spent three years on piperine nanoliposomes against cancer cells, which led to two journal papers and a national science fair prize. These days I combine that interest in biology with machine learning, and I care most about models that still work under class imbalance, distribution shift and scarce labels.",
+    "I am an undergraduate research assistant at AiTA Lab, FPT University, where I study Artificial Intelligence. My work focuses on applying deep learning to <strong>biological sequences</strong> and <strong>speech</strong>. I use DNA and protein foundation models for splice-site prediction and missense-variant pathogenicity prediction, and I also develop speaker verification models for Vietnamese.",
+    "My research journey began in biomedicine. During high school, I spent three years studying piperine nanoliposomes against cancer cells, which resulted in two journal papers and a Second Prize at the Vietnam National Science and Engineering Fair (ViSEF). At university, I moved to artificial intelligence, and my current work applies machine learning to the biological problems that first drew me to research. I am particularly interested in models that remain reliable under class imbalance, distribution shift and limited labeled data.",
   ],
 
   interests: [
@@ -62,16 +62,8 @@ const SITE = {
       venue: "2026 International Conference on Advanced Technologies for Communications (ATC 2026)",
       venueShort: "ATC 2026, Quy Nhon, Vietnam",
       status: "Accepted & presented",
-      pdf: "assets/pdf/IHNSplice_ATC2026.pdf",
       code: "https://github.com/36JungKwan/IHNSplice",
       abstract: "Splice site prediction is a fundamental task in computational genomics, yet accurate identification of splice junctions remains challenging due to complex sequence patterns and the extreme class imbalance inherent in genomic data. Although recent deep learning and foundation-model-based approaches have achieved strong performance, many suffer degradation under highly imbalanced conditions and often require computationally expensive full-model fine-tuning. To address these limitations, we propose IHNSplice, an imbalance-aware splice site prediction framework that combines the Nucleotide Transformer as a feature extractor with hard negative sampling, lightweight multilayer perceptron classification, and ensemble learning across multiple training distributions. We evaluate the framework on GENCODE and GTEx datasets under five Negative:Donor:Acceptor testing ratios, ranging from balanced condition (1:1:1) to extreme imbalance (100:1:1). Results demonstrate that IHNSplice consistently outperforms or performs comparably to current state-of-the-art methods, including SpliceAI, MMSplice, SPLAM, MaxEntScan, and SpliceTransformer. As class imbalance becomes more severe, the proposed framework maintains its effectiveness, whereas competing methods suffer substantial declines in performance.",
-      bibtex: `@inproceedings{tran2026ihnsplice,
-  title     = {IHNSplice: Improving Robustness of Splice Site Prediction Under Class Imbalance via Nucleotide Transformer Embeddings and Multi-Distribution Ensemble Learning},
-  author    = {Tran, Anh Thi Minh and Do, Quan Trung and Nguyen, Dung Tri and Ngo, Dat Huu and Nguyen, Nguyen Doan Hieu and Dang, Duc Ngoc Minh},
-  booktitle = {2026 International Conference on Advanced Technologies for Communications (ATC)},
-  address   = {Quy Nhon, Vietnam},
-  year      = {2026}
-}`,
     },
     {
       id: "do2027multimodal",
@@ -81,16 +73,8 @@ const SITE = {
       venue: "The First International Conference on Transformative Applied Informatics and Mixed-Methods Analytics (TAIMMA 2027)",
       venueShort: "TAIMMA 2027, Kyoto, Japan",
       status: "Accepted",
-      pdf: "assets/pdf/MissenseFusion_TAIMMA2027.pdf",
       code: "https://github.com/36JungKwan/Missense_variant_pathogenicity_prediction",
       abstract: "Missense variant pathogenicity prediction is challenging because the effect of a variant depends on its nucleotide and amino acid context, while curated labels remain limited. Recent DNA and protein foundation models provide complementary sequence representations, but their relative contributions and value when combined with biological annotations remain unclear. In this study, we combine frozen DNA and protein foundation model representations with conservation and allele frequency features for missense pathogenicity prediction. Each variant is represented using a 601-nucleotide DNA window and a 101-amino-acid protein window centered on the variant. We evaluate two DNA models, NTv1 and NTv3, two protein models, ESM-1v and ESMC, and three fusion strategies on three held-out evaluation sets. The results indicate that protein representations provide more predictive information than DNA representations, while combining DNA and protein provides a smaller additional gain. The largest improvement is obtained after incorporating the biological features. Compared with five established predictors, the full models achieve higher MCC across all three evaluation sets.",
-      bibtex: `@inproceedings{do2027multimodal,
-  title     = {Multimodal Fusion of DNA and Protein Foundation Models with Biological Features for Missense Variant Pathogenicity Prediction},
-  author    = {Do, Quan Trung and Tran, Anh Thi Minh and Ngo, Dat Huu and Nguyen, Dung Tri and Nguyen, Nguyen Doan Hieu and Dang, Duc Ngoc Minh},
-  booktitle = {Proceedings of the First International Conference on Transformative Applied Informatics and Mixed-Methods Analytics (TAIMMA)},
-  address   = {Kyoto, Japan},
-  year      = {2027}
-}`,
     },
     {
       id: "ngo2026vfuse",
@@ -101,17 +85,8 @@ const SITE = {
       venueShort: "EAI FISAT 2026 (Springer), Ho Chi Minh City, Vietnam",
       status: "Accepted & presented",
       award: "First Prize, IT Track, FPT University Research Festival Summer 2026",
-      pdf: "assets/pdf/V-FUSE_EAI_FISAT2026.pdf",
       code: "https://github.com/manh-25/SpeechVeri_MultiFeatures",
       abstract: "Speaker verification in real-world environments is challenged by noise, channel variability, and the loss of tonal cues in deep self-supervised representations. This paper presents V-FUSE, a hybrid dual-stream architecture for Vietnamese speaker verification. One stream uses WavLM Base Plus with Layer Attention Pooling to combine speaker-discriminative information from multiple hidden states, while the parallel stream processes raw Filterbank features through an ECAPA-TDNN-based acoustic encoder to preserve localized tonal energy patterns. Both streams are integrated by an embedding-level dynamic non-linear gating mechanism that adaptively balances global contextual information and fine-grained spectral detail. Evaluations on Vietnamese datasets, including VoxVietnam, VSASV, and Vietnam-Celeb, show that V-FUSE achieves competitive performance, with the best configuration reaching an equal error rate of 2.99% and a minimum detection cost function of 0.203 on the Vietnamese test set.",
-      bibtex: `@inproceedings{ngo2026vfuse,
-  title     = {V-FUSE: Dynamic Gating Fusion of Multi-layer Self-Supervised Embeddings and Spectral Features for Vietnamese Speaker Verification},
-  author    = {Ngo, Dat Huu and Do, Quan Trung and Tran, Anh Thi Minh and Nguyen, Dung Tri and Nguyen, Quang Huynh Thien and Vu, Anh Ha},
-  booktitle = {EAI International Conference on Future Intelligent Systems and Applied Technologies (FISAT)},
-  publisher = {Springer},
-  address   = {Ho Chi Minh City, Vietnam},
-  year      = {2026}
-}`,
     },
     {
       id: "do2026hdsvispsv",
@@ -122,16 +97,8 @@ const SITE = {
       venue: "2026 International Conference on Advanced Technologies for Communications (ATC 2026)",
       venueShort: "ATC 2026, Quy Nhon, Vietnam",
       status: "Accepted & presented",
-      pdf: "assets/pdf/HDS-ViSPSV_ATC2026.pdf",
       code: "https://github.com/36JungKwan/SpeakerVeri_ECAPA",
       abstract: "This paper investigates text-independent speaker verification (SV) for Vietnamese, a tonal language where standard spectral representations often miss crucial fundamental frequency and prosodic variations. Additionally, duration mismatch frequently degrades SV performance on short utterances. To address these challenges, we propose the Hybrid Dual-Stream Vietnamese Spectral and Prosodic Speaker Verification (HDS-ViSPSV) framework, which integrates ECAPA-TDNN global spectral representations with fine-grained acoustic cues (mel-frequency band energies and fundamental frequency) via multiple fusion strategies. Experiments reveal that integrating these otherwise inadequate standalone prosodic features with deep spectral features significantly improves accuracy. Under unconstrained conditions, a Concatenation variant achieves an Equal Error Rate (EER) of 2.86% on a pure Vietnamese subset. Crucially, a dynamic Cross-Attention mechanism provides high stability against duration constraints, maintaining an EER of 4.25% even on severely truncated 3-second utterances.",
-      bibtex: `@inproceedings{do2026hdsvispsv,
-  title     = {HDS-ViSPSV: A Hybrid Dual-Stream Approach to Vietnamese Speaker Verification Using Spectral and Prosodic Features},
-  author    = {Do, Quan Trung and Ngo, Dat Huu and Tran, Anh Thi Minh and Nguyen, Dung Tri and Nguyen, Quang Huynh Thien and Nguyen Quoc, Trung},
-  booktitle = {2026 International Conference on Advanced Technologies for Communications (ATC)},
-  address   = {Quy Nhon, Vietnam},
-  year      = {2026}
-}`,
     },
     {
       id: "nguyen2026benchmarking",
@@ -141,7 +108,6 @@ const SITE = {
       venue: "23rd International Conference on Electrical Engineering/Electronics, Computer, Telecommunication, and Information Technology (ECTI-CON 2026), IEEE, pp. 662–667",
       venueShort: "ECTI-CON 2026 (IEEE), Chonburi, Thailand",
       status: "Published",
-      pdf: "assets/pdf/DNA-FM-Benchmark_ECTI-CON2026.pdf",
       code: "https://github.com/Lan0-NTD/Splice_FMs_seq_lengths",
       url: "https://ieeexplore.ieee.org/abstract/document/11608505/",
       abstract: "Accurate identification of splice sites is essential for understanding gene regulation and transcript diversity in the human genome. Although recent DNA foundation models have shown strong performance on sequence analysis tasks, their effectiveness for splice site prediction under varying genomic context lengths remains underexplored. In this study, we benchmark three representative DNA foundation models, DNABERT-2, HyenaDNA, and the Nucleotide Transformer, for splice site prediction. Using embeddings extracted from pretrained models, we train lightweight classifiers and evaluate performance across five genomic window sizes ranging from 300 to 10,000 base pairs on the GENCODE dataset, with additional evaluation on the independent GTEx test set. Results show that the Nucleotide Transformer consistently achieves the strongest performance, with the Nucleotide Transformer 500M human-ref model reaching MCC of 0.8782 on the GENCODE test set using a 2,000 bp window, and MCC of 0.8720 on the GTEx test set at a 600 bp window.",

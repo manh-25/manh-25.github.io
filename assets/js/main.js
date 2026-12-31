@@ -42,11 +42,11 @@
 
   /* ------------------------------------------------------ header/footer */
   const NAV = [
-    { id: "about", label: "about", href: "index.html" },
-    { id: "publications", label: "publications", href: "publications.html" },
-    { id: "projects", label: "projects", href: "projects.html" },
-    { id: "awards", label: "awards", href: "awards.html" },
-    { id: "cv", label: "cv", href: "cv.html" },
+    { id: "about", label: "About", href: "index.html" },
+    { id: "publications", label: "Publications", href: "publications.html" },
+    { id: "projects", label: "Projects", href: "projects.html" },
+    { id: "awards", label: "Awards", href: "awards.html" },
+    { id: "cv", label: "CV", href: "cv.html" },
   ];
 
   function renderHeader(page) {
@@ -101,7 +101,6 @@
       p.abstract ? `<button class="pub-btn" data-toggle="abs">Abs</button>` : "",
       p.bibtex ? `<button class="pub-btn" data-toggle="bib">Bib</button>` : "",
       p.url ? btn("HTML", `href="${esc(p.url)}" target="_blank" rel="noopener"`) : "",
-      p.pdf ? btn("PDF", `href="${esc(p.pdf)}" target="_blank" rel="noopener"`) : "",
       p.code ? btn("Code", `href="${esc(p.code)}" target="_blank" rel="noopener"`) : "",
     ].join("");
     return `
@@ -186,18 +185,18 @@
       </article>
 
       <section>
-        <h2 class="section-title">research interests</h2>
+        <h2 class="section-title">Research interests</h2>
         <div class="interests">${interests}</div>
       </section>
 
       <section class="news">
-        <h2 class="section-title">news</h2>
+        <h2 class="section-title">News</h2>
         <table class="news-table"><tbody>${news}</tbody></table>
         ${SITE.news.length > 6 ? '<button class="link-btn" id="news-more">Show all news</button>' : ""}
       </section>
 
       <section>
-        <h2 class="section-title"><a href="publications.html">selected publications</a></h2>
+        <h2 class="section-title"><a href="publications.html">Selected publications</a></h2>
         <ol class="pub-list">${selected}</ol>
       </section>
 
@@ -224,7 +223,7 @@
     const ai = SITE.publications.filter((p) => p.year >= 2026).length;
     main.innerHTML = `
       <header class="post-header">
-        <h1 class="post-title">publications</h1>
+        <h1 class="post-title">Publications</h1>
         <p class="desc">${ai} AI papers (2026 – 2027) and 2 earlier biomedical papers. My name is <span class="self">highlighted</span>.</p>
       </header>
       ${years.map((y) => `<h2 class="year">${y}</h2><ol class="pub-list">${byYear[y].map(pubHTML).join("")}</ol>`).join("")}`;
@@ -235,11 +234,10 @@
     const main = $("#content");
     const links = (l) =>
       [l.code ? `<a class="pub-btn" href="${esc(l.code)}" target="_blank" rel="noopener">Code</a>` : "",
-       l.pdf ? `<a class="pub-btn" href="${esc(l.pdf)}" target="_blank" rel="noopener">Paper</a>` : "",
        l.demo ? `<a class="pub-btn" href="${esc(l.demo)}" target="_blank" rel="noopener">Demo</a>` : ""].join("");
     main.innerHTML = `
       <header class="post-header">
-        <h1 class="post-title">projects</h1>
+        <h1 class="post-title">Projects</h1>
         <p class="desc">Research and engineering work, newest first.</p>
       </header>
       <div class="projects">
@@ -265,7 +263,7 @@
     const prizes = SITE.awards.filter((a) => a.kind === "prize").length;
     main.innerHTML = `
       <header class="post-header">
-        <h1 class="post-title">awards</h1>
+        <h1 class="post-title">Awards</h1>
         <p class="desc">${prizes} research and science prizes, plus academic honors and scholarships from FPT University.</p>
       </header>
       ${years.map((y) => `
@@ -313,31 +311,31 @@
         <button class="btn no-print" onclick="window.print()">Save as PDF</button>
       </header>
 
-      <section class="cv-section"><h2 class="section-title">education</h2>
+      <section class="cv-section"><h2 class="section-title">Education</h2>
         ${SITE.education.map((e) => row(e.date, esc(e.school), esc(e.degree), e.details)).join("")}
       </section>
 
-      <section class="cv-section"><h2 class="section-title">experience</h2>
+      <section class="cv-section"><h2 class="section-title">Experience</h2>
         ${SITE.experience.map((e) => row(e.date, esc(e.title), esc(e.org), e.details)).join("")}
       </section>
 
-      <section class="cv-section"><h2 class="section-title">publications</h2>
+      <section class="cv-section"><h2 class="section-title">Publications</h2>
         <ol class="cv-pubs">${pubs}</ol>
       </section>
 
-      <section class="cv-section"><h2 class="section-title">selected projects</h2>
+      <section class="cv-section"><h2 class="section-title">Selected projects</h2>
         ${SITE.projects.slice(0, 4).map((p) => row(p.date, esc(p.title), `${esc(p.kind)} · ${esc(p.role)}`, [esc(p.summary)])).join("")}
       </section>
 
-      <section class="cv-section"><h2 class="section-title">honors &amp; awards</h2>
+      <section class="cv-section"><h2 class="section-title">Honors &amp; awards</h2>
         ${SITE.awards.map((a) => row(a.date, esc(a.title), esc(a.org) + (a.note ? ` · ${esc(a.note)}` : ""))).join("")}
       </section>
 
-      <section class="cv-section"><h2 class="section-title">certificates</h2>
+      <section class="cv-section"><h2 class="section-title">Certificates</h2>
         ${SITE.certificates.map((c) => row(c.date, esc(c.title), esc(c.org))).join("")}
       </section>
 
-      <section class="cv-section"><h2 class="section-title">skills</h2>
+      <section class="cv-section"><h2 class="section-title">Skills</h2>
         ${SITE.skills.map((s) => `<div class="cv-row"><div class="cv-date">${esc(s.group)}</div><div class="cv-body tags">${s.items.map((i) => `<span class="tag">${esc(i)}</span>`).join("")}</div></div>`).join("")}
       </section>`;
   }
