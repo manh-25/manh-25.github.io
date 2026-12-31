@@ -15,6 +15,7 @@
     sun: '<path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0-5 1.5 3h-3L12 2Zm0 20-1.5-3h3L12 22ZM2 12l3-1.5v3L2 12Zm20 0-3 1.5v-3l3 1.5ZM4.9 4.9l3.2 1.06L5.96 8.1 4.9 4.9Zm14.2 14.2-3.2-1.06 2.14-2.14 1.06 3.2Zm0-14.2-1.06 3.2-2.14-2.14 3.2-1.06ZM4.9 19.1l1.06-3.2 2.14 2.14-3.2 1.06Z"/>',
     moon: '<path d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3 9 9 0 1 0 20.7 14.6Z"/>',
     menu: '<path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/>',
+    lab: '<path d="M9 2h6v2h-1v5.2l5.6 9.4A2.2 2.2 0 0 1 17.7 22H6.3a2.2 2.2 0 0 1-1.9-3.4L10 9.2V4H9V2Zm3 8.3L9.4 15h5.2L12 10.3Z"/>',
   };
   const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
@@ -24,6 +25,7 @@
     scholar: { label: "Google Scholar", href: (v) => v },
     orcid: { label: "ORCID", href: (v) => v },
     linkedin: { label: "LinkedIn", href: (v) => v },
+    lab: { label: "AiTA Lab profile", href: (v) => v },
   };
 
   /* -------------------------------------------------------------- theme */
@@ -43,6 +45,7 @@
     { id: "about", label: "about", href: "index.html" },
     { id: "publications", label: "publications", href: "publications.html" },
     { id: "projects", label: "projects", href: "projects.html" },
+    { id: "awards", label: "awards", href: "awards.html" },
     { id: "cv", label: "cv", href: "cv.html" },
   ];
 
@@ -50,7 +53,7 @@
     const items = NAV.map((n) => `<li><a href="${n.href}"${n.id === page ? ' class="active" aria-current="page"' : ""}>${n.label}</a></li>`).join("");
     $("#site-header").innerHTML = `
       <nav class="navbar container">
-        <a class="brand" href="index.html"><span class="brand-first">${esc(SITE.shortName.split(" ").slice(0, -1).join(" "))}</span> ${esc(SITE.shortName.split(" ").slice(-1)[0])}</a>
+        <a class="brand" href="index.html">${esc(SITE.name.first)} <span class="brand-first">${esc(SITE.name.last)}</span></a>
         <button class="nav-toggle icon-btn" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">${icon("menu")}</button>
         <ul class="nav-links" id="nav-links">
           ${items}
@@ -90,7 +93,7 @@
     const badges = [
       p.role === "first" ? '<span class="badge badge-accent">First author</span>' : "",
       p.presenter ? '<span class="badge badge-accent">Presenter</span>' : "",
-      p.lead ? '<span class="badge">Project lead</span>' : "",
+      p.lead ? '<span class="badge badge-accent">Team leader</span>' : "",
       p.status ? `<span class="badge">${esc(p.status)}</span>` : "",
     ].join("");
     const btn = (label, attrs) => `<a class="pub-btn" ${attrs}>${label}</a>`;
@@ -108,7 +111,8 @@
           <div class="pub-title">${esc(p.title)}</div>
           <div class="pub-authors">${authors}</div>
           <div class="pub-venue"><em>${esc(p.venue)}</em></div>
-          ${p.award ? `<div class="pub-award">🏆 ${esc(p.award)}</div>` : ""}
+          ${p.award ? `<div class="pub-award"><span class="award-label">Award</span>${esc(p.award)}</div>` : ""}
+          ${p.myRole ? `<div class="pub-award"><span class="award-label role-label">My role</span>${esc(p.myRole)}</div>` : ""}
           <div class="pub-badges">${badges}</div>
           <div class="pub-buttons">${buttons}</div>
           ${p.abstract ? `<div class="pub-panel" data-panel="abs" hidden><p>${esc(p.abstract)}</p></div>` : ""}
@@ -158,14 +162,15 @@
       .map(pubHTML).join("");
 
     main.innerHTML = `
-      <header class="post-header">
-        <h1 class="post-title">${esc(SITE.name.first)} <span class="font-weight-bold">${esc(SITE.name.last)}</span></h1>
+      <header class="post-header hero">
+        <p class="eyebrow">AI researcher <span class="dot"></span> Ho Chi Minh City</p>
+        <h1 class="post-title">${esc(SITE.name.first)} <em>${esc(SITE.name.last)}</em></h1>
         <p class="desc">${esc(SITE.role)} · ${esc(SITE.affiliation[0].split(",")[0])}, FPT University</p>
       </header>
 
       <article class="about">
         <figure class="profile">
-          <img src="${esc(SITE.photo)}" alt="Portrait of ${esc(SITE.name.first)} ${esc(SITE.name.last)}" width="360" height="527">
+          <div class="frame"><img src="${esc(SITE.photo)}" alt="Portrait of ${esc(SITE.name.first)} ${esc(SITE.name.last)}" width="720" height="1080"></div>
           <figcaption>${SITE.affiliation.map(esc).join("<br>")}</figcaption>
         </figure>
         <div class="bio">
@@ -244,11 +249,39 @@
             <h3>${esc(p.title)}</h3>
             <p class="project-role">${esc(p.role)}</p>
             <p>${esc(p.summary)}</p>
-            <ul>${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+            ${p.bullets.length ? `<ul>${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
             <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
             <div class="pub-buttons">${links(p.links)}</div>
           </article>`).join("")}
       </div>`;
+  }
+
+  function renderAwards() {
+    const main = $("#content");
+    const KIND = { prize: "Prize", honor: "Honor", scholarship: "Scholarship" };
+    const byYear = {};
+    SITE.awards.forEach((a) => (byYear[a.year] = byYear[a.year] || []).push(a));
+    const years = Object.keys(byYear).sort((a, b) => b - a);
+    const prizes = SITE.awards.filter((a) => a.kind === "prize").length;
+    main.innerHTML = `
+      <header class="post-header">
+        <h1 class="post-title">awards</h1>
+        <p class="desc">${prizes} research and science prizes, plus academic honors and scholarships from FPT University.</p>
+      </header>
+      ${years.map((y) => `
+        <h2 class="year">${y}</h2>
+        <ol class="award-list">
+          ${byYear[y].map((a) => `
+            <li class="award award-${esc(a.kind)}">
+              <div class="award-date">${esc(a.date)}</div>
+              <div class="award-body">
+                <span class="award-kind">${KIND[a.kind] || ""}</span>
+                <h3>${esc(a.title)}</h3>
+                <p class="award-org">${esc(a.org)}</p>
+                ${a.note ? `<p class="award-note">${esc(a.note)}</p>` : ""}
+              </div>
+            </li>`).join("")}
+        </ol>`).join("")}`;
   }
 
   function renderCV() {
@@ -271,9 +304,11 @@
     main.innerHTML = `
       <header class="post-header cv-header">
         <div>
-          <h1 class="post-title">${esc(SITE.name.first)} <span class="font-weight-bold">${esc(SITE.name.last)}</span></h1>
+          <h1 class="post-title">${esc(SITE.name.first)} <em>${esc(SITE.name.last)}</em></h1>
           <p class="desc">${esc(SITE.role)} · AiTA Lab, FPT University · Ho Chi Minh City, Vietnam<br>
-            <a href="mailto:${esc(SITE.links.email)}">${esc(SITE.links.email)}</a> · <a href="${esc(SITE.links.github)}">${esc(SITE.links.github.replace("https://", ""))}</a></p>
+            <a href="mailto:${esc(SITE.links.email)}">${esc(SITE.links.email)}</a> · <a href="${esc(SITE.links.github)}">${esc(SITE.links.github.replace("https://", ""))}</a>
+            ${SITE.links.scholar ? ` · <a href="${esc(SITE.links.scholar)}">Google Scholar</a>` : ""}
+            ${SITE.links.orcid ? ` · <a href="${esc(SITE.links.orcid)}">ORCID ${esc(SITE.links.orcid.split("/").pop())}</a>` : ""}</p>
         </div>
         <button class="btn no-print" onclick="window.print()">Save as PDF</button>
       </header>
@@ -295,7 +330,7 @@
       </section>
 
       <section class="cv-section"><h2 class="section-title">honors &amp; awards</h2>
-        ${SITE.awards.map((a) => row(a.date, esc(a.title), esc(a.org))).join("")}
+        ${SITE.awards.map((a) => row(a.date, esc(a.title), esc(a.org) + (a.note ? ` · ${esc(a.note)}` : ""))).join("")}
       </section>
 
       <section class="cv-section"><h2 class="section-title">certificates</h2>
@@ -311,5 +346,5 @@
   const page = document.body.dataset.page;
   renderHeader(page);
   renderFooter();
-  ({ about: renderAbout, publications: renderPublications, projects: renderProjects, cv: renderCV }[page] || renderAbout)();
+  ({ about: renderAbout, publications: renderPublications, projects: renderProjects, awards: renderAwards, cv: renderCV }[page] || renderAbout)();
 })();

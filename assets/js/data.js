@@ -5,10 +5,9 @@
 
 const SITE = {
   name: { first: "Tran Thi", last: "Minh Anh" },
-  shortName: "Minh Anh Tran",
   // Name as it appears in author lists; used to highlight you in publications.
   authorAliases: ["Anh Thi Minh Tran", "Tran Thi Minh Anh", "Anh TTM", "Thi Minh Anh, T."],
-  role: "Undergraduate Researcher",
+  role: "Undergraduate Research Assistant",
   affiliation: ["AiTA Lab, Faculty of Information Technology", "FPT University, Ho Chi Minh City, Vietnam"],
   degree: "B.Sc. in Artificial Intelligence, FPT University (2023 – 2026)",
   photo: "assets/img/profile.jpg",
@@ -19,7 +18,7 @@ const SITE = {
   ],
 
   interests: [
-    { title: "Genomic & Protein Foundation Models",
+    { title: "Computational Biology & Bioinformatics",
       text: "Frozen embeddings from Nucleotide Transformer and ESM for splice-site prediction and missense-variant pathogenicity." },
     { title: "Speech & Speaker Verification",
       text: "Fusing self-supervised speech embeddings with spectral and prosodic cues for Vietnamese speaker verification." },
@@ -32,21 +31,24 @@ const SITE = {
     github: "https://github.com/manh-25",
     // Fill these in to show the icons; leave empty to hide them.
     linkedin: "",
-    scholar: "",
-    orcid: "",
+    scholar: "https://scholar.google.com/citations?user=PnIdM9IAAAAJ",
+    orcid: "https://orcid.org/0009-0004-5477-7808",
+    lab: "https://aita-lab.github.io/member/ttmanh",
   },
 
   /* ---------------------------------------------------------------- News */
   news: [
     { date: "Dec 2026", text: "Defended my capstone thesis <em>TriMVPP: Multi-modal Approach for Missense Variant Pathogenicity Prediction on Human Genome</em> as team leader." },
-    { date: "Dec 2026", text: "Team <strong>ForCells</strong> was named one of the <strong>Top 15 Outstanding Teams</strong> at the Stem Cell Innovation Contest 2026 (Stem Cell Institute, VNUHCM – University of Science)." },
-    { date: "Fall 2026", text: "Won <strong>Second Prize, IT Track</strong>, at the FPT University Research Festival Fall 2026." },
-    { date: "Nov 2026", text: "Our paper on multimodal fusion of DNA and protein foundation models for missense-variant pathogenicity was accepted at <strong>TAIMMA 2027</strong> (Kyoto, Japan)." },
-    { date: "Oct 2026", text: "Presented my first-author paper <strong>IHNSplice</strong> at <strong>ATC 2026</strong> in Quy Nhon, Vietnam. Our <strong>HDS-ViSPSV</strong> paper was also presented at the conference." },
+    { date: "Dec 2026", text: "Won <strong>Second Prize, IT Track</strong>, at the FPT University Research Festival Fall 2026." },
+    { date: "Nov 2026", text: "Team <strong>ForCells</strong> was named one of the <strong>Top 15 Outstanding Teams</strong> at the Stem Cell Innovation Contest 2026 (Stem Cell Institute, VNUHCM – University of Science)." },
+    { date: "Nov 2026", text: "Our paper on multimodal fusion of DNA and protein foundation models for missense-variant pathogenicity was accepted at <strong>TAIMMA 2027</strong>, Kyoto, Japan." },
+    { date: "Nov 2026", text: "<strong>V-FUSE</strong>, our Vietnamese speaker verification model, was accepted and presented at <strong>EAI FISAT 2026</strong> (Springer), Ho Chi Minh City, Vietnam." },
+    { date: "Oct 2026", text: "Our papers <strong>IHNSplice</strong> and <strong>HDS-ViSPSV</strong> were accepted and presented at <strong>ATC 2026</strong>, Quy Nhon, Vietnam." },
     { date: "Aug 2026", text: "Won <strong>First Prize, IT Track</strong>, at the FPT University Research Festival Summer 2026 with <strong>V-FUSE</strong>." },
     { date: "May 2026", text: "Our benchmark of DNA foundation models for splice-site prediction was published at <strong>ECTI-CON 2026</strong> (IEEE), Chonburi, Thailand." },
-    { date: "2026", text: "<strong>V-FUSE</strong>, our Vietnamese speaker verification model, was accepted and presented at <strong>EAI FISAT 2026</strong> (Springer)." },
-    { date: "Dec 2025", text: "Finished my on-the-job training at <strong>Amazon Web Services</strong> (First Cloud Journey), where I led the team that built the <em>AgreeMe</em> AI contract assistant." },
+    { date: "Dec 2025", text: "Finished my on-the-job training at <strong>Amazon Web Services</strong> (First Cloud Journey), where I built the frontend of the <em>AgreeMe</em> AI contract assistant." },
+    { date: "Sep 2025", text: "Joined the <a href=\"https://aita-lab.github.io/\" target=\"_blank\" rel=\"noopener\">AI Technology and Application Research Lab (AiTA Lab)</a> at FPT University as an Undergraduate Research Assistant." },
+    { date: "Sep 2025", text: "Received the <strong>Top 100 Student Achievement Award</strong> (Summer 2025) from FPT University." },
   ],
 
   /* -------------------------------------------------------- Publications
@@ -95,8 +97,8 @@ const SITE = {
       year: 2026, abbr: "EAI FISAT", selected: true, role: "co",
       title: "V-FUSE: Dynamic Gating Fusion of Multi-layer Self-Supervised Embeddings and Spectral Features for Vietnamese Speaker Verification",
       authors: ["Dat Huu Ngo", "Quan Trung Do", "Anh Thi Minh Tran", "Dung Tri Nguyen", "Quang Huynh Thien Nguyen", "Anh Ha Vu"],
-      venue: "EAI International Conference on Future Intelligent Systems and Applied Technologies (EAI FISAT 2026), Springer",
-      venueShort: "EAI FISAT 2026 (Springer)",
+      venue: "EAI International Conference on Future Intelligent Systems and Applied Technologies (EAI FISAT 2026), Springer, Ho Chi Minh City, Vietnam",
+      venueShort: "EAI FISAT 2026 (Springer), Ho Chi Minh City, Vietnam",
       status: "Accepted & presented",
       award: "First Prize, IT Track, FPT University Research Festival Summer 2026",
       pdf: "assets/pdf/V-FUSE_EAI_FISAT2026.pdf",
@@ -107,12 +109,14 @@ const SITE = {
   author    = {Ngo, Dat Huu and Do, Quan Trung and Tran, Anh Thi Minh and Nguyen, Dung Tri and Nguyen, Quang Huynh Thien and Vu, Anh Ha},
   booktitle = {EAI International Conference on Future Intelligent Systems and Applied Technologies (FISAT)},
   publisher = {Springer},
+  address   = {Ho Chi Minh City, Vietnam},
   year      = {2026}
 }`,
     },
     {
       id: "do2026hdsvispsv",
       year: 2026, abbr: "ATC", selected: false, role: "co", lead: true,
+      myRole: "Team leader. Led the data work: a WhisperX-based language-filtering and segmentation pipeline and a 258,168-utterance Vietnamese training corpus.",
       title: "HDS-ViSPSV: A Hybrid Dual-Stream Approach to Vietnamese Speaker Verification Using Spectral and Prosodic Features",
       authors: ["Quan Trung Do", "Dat Huu Ngo", "Anh Thi Minh Tran", "Dung Tri Nguyen", "Quang Huynh Thien Nguyen", "Trung Nguyen Quoc"],
       venue: "2026 International Conference on Advanced Technologies for Communications (ATC 2026)",
@@ -209,21 +213,16 @@ const SITE = {
       links: {},
     },
     {
-      title: "HDS-ViSPSV: Vietnamese Speaker Verification",
-      kind: "Research project", role: "Team leader · Data lead", date: "2026",
-      tags: ["Speech", "Speaker verification", "Data pipeline"],
-      summary: "A dual-stream speaker verification model that combines ECAPA-TDNN spectral embeddings with prosodic cues (F0 and mel-band energies) to capture Vietnamese tones.",
-      bullets: [
-        "Led the team and owned the data work: a WhisperX-based language-filtering and segmentation pipeline that keeps only Vietnamese speech and builds 3, 5 and 7-second test sets",
-        "Built a combined training corpus of 258,168 utterances from VoxVietnam, Vietnam-Celeb and other sources",
-        "Reached 2.86% EER on a Vietnamese-only subset, and 4.25% EER on 3-second utterances with cross-attention fusion",
-        "Published at ATC 2026",
-      ],
-      links: { code: "https://github.com/36JungKwan/SpeakerVeri_ECAPA", pdf: "assets/pdf/HDS-ViSPSV_ATC2026.pdf" },
+      title: "TrekLink: Off-Grid Communication Mesh",
+      kind: "Project", role: "Developer", date: "Jan 2026 – Present",
+      tags: ["Mesh networking", "LoRa", "Meshtastic"],
+      summary: "An off-grid communication mesh built on Meshtastic, for keeping in touch where there is no cellular or internet coverage.",
+      bullets: [],
+      links: {},
     },
     {
       title: "AgreeMe: AI Smart Contract Assistant",
-      kind: "AWS First Cloud Journey 2025", role: "Project lead · Frontend", date: "Sep 2025 – Dec 2025",
+      kind: "AWS First Cloud Journey 2025", role: "Frontend developer", date: "Sep 2025 – Dec 2025",
       tags: ["GenAI", "RAG", "AWS Serverless", "React"],
       summary: "A serverless legal assistant on AWS that helps people who are not lawyers look up Vietnamese legal provisions, draft contracts from templates and check uploaded contracts for risk.",
       bullets: [
@@ -235,7 +234,7 @@ const SITE = {
     },
     {
       title: "ProjectStock: AI-Powered Stock Analysis & Forecasting",
-      kind: "Course project", role: "Developer", date: "2025",
+      kind: "Course project", role: "Developer", date: "May 2025 – Jul 2025",
       tags: ["Time series", "LLM", "XAI", "Streamlit"],
       summary: "A Streamlit app that analyses and forecasts Vietnamese and global stocks, crypto, gold and FX, and asks a local LLM to read the news and financial reports.",
       bullets: [
@@ -283,7 +282,7 @@ const SITE = {
 
   experience: [
     {
-      title: "Undergraduate Researcher", org: "AiTA Lab, FPT University (Bio-sequence & Speech teams)", date: "Dec 2025 – Present",
+      title: "Undergraduate Research Assistant", org: "AI Technology and Application Research Lab (AiTA Lab), FPT University · Director: Assoc. Prof. Duc Ngoc Minh Dang", date: "Sep 2025 – Present",
       details: [
         "Research on DNA and protein foundation models for splice-site and missense-variant prediction, and on Vietnamese speaker verification",
         "5 papers (2026–2027): first author and presenter of IHNSplice (ATC 2026); co-author at TAIMMA 2027, EAI FISAT 2026, ATC 2026 and ECTI-CON 2026",
@@ -292,7 +291,7 @@ const SITE = {
     {
       title: "On-the-Job Training: Cloud & AI", org: "Amazon Web Services Vietnam, First Cloud Journey", date: "Sep 2025 – Dec 2025",
       details: [
-        "Led a 4-person team that built AgreeMe, a serverless GenAI contract assistant on AWS (Bedrock, Lambda, Cognito, DynamoDB, Amplify)",
+        "Frontend developer in a 4-person team that built AgreeMe, a serverless GenAI contract assistant on AWS (Bedrock, Lambda, Cognito, DynamoDB, Amplify)",
       ],
     },
     {
@@ -304,14 +303,19 @@ const SITE = {
     },
   ],
 
+  /* --------------------------------------------------------------- Awards
+     kind: "prize" | "honor" | "scholarship"  (sets the label on the Awards page) */
   awards: [
-    { date: "2026", title: "Second Prize, IT Track", org: "FPT University HCMC Research Festival, Fall 2026" },
-    { date: "2026", title: "First Prize, IT Track (V-FUSE)", org: "FPT University HCMC Research Festival, Summer 2026" },
-    { date: "2026", title: "Top 15 Outstanding Teams (team ForCells)", org: "Stem Cell Innovation Contest 2026, Stem Cell Institute, VNUHCM – University of Science" },
-    { date: "2024 – 2025", title: "Excellent Student", org: "FPT University: Fall 2024, Spring 2025, Summer 2025" },
-    { date: "2024 – 2026", title: "Honorable Student", org: "FPT University: Spring 2024, Summer 2024, Spring 2026, Summer 2026" },
-    { date: "2023", title: "FPTU1000 Scholarship (100%)", org: "FPT University, highest scholarship rank" },
-    { date: "2021", title: "Second Prize, Translational Medical Sciences", org: "Vietnam National Secondary Student Science and Engineering Fair" },
+    { year: 2026, date: "Dec 2026", kind: "prize", title: "Second Prize, IT Track", org: "FPT University HCMC Research Festival, Fall 2026" },
+    { year: 2026, date: "Nov 2026", kind: "prize", title: "Top 15 Outstanding Teams", org: "Stem Cell Innovation Contest 2026, Stem Cell Institute, VNUHCM – University of Science", note: "Team ForCells" },
+    { year: 2026, date: "Aug 2026", kind: "prize", title: "First Prize, IT Track", org: "FPT University HCMC Research Festival, Summer 2026", note: "For V-FUSE, Vietnamese speaker verification" },
+    { year: 2026, date: "2026", kind: "honor", title: "Honorable Student", org: "FPT University, Spring 2026 and Summer 2026" },
+    { year: 2025, date: "Sep 2025", kind: "honor", title: "Top 100 Student Achievement Award", org: "FPT University, Summer 2025" },
+    { year: 2025, date: "2025", kind: "honor", title: "Excellent Student", org: "FPT University, Spring 2025 and Summer 2025" },
+    { year: 2024, date: "2024", kind: "honor", title: "Excellent Student", org: "FPT University, Fall 2024" },
+    { year: 2024, date: "2024", kind: "honor", title: "Honorable Student", org: "FPT University, Spring 2024 and Summer 2024" },
+    { year: 2023, date: "Aug 2023", kind: "scholarship", title: "FPTU1000 Scholarship (100%)", org: "FPT University", note: "Highest-rank, full-tuition scholarship for students with outstanding talent" },
+    { year: 2021, date: "Mar 2021", kind: "prize", title: "Second Prize, Translational Medical Sciences", org: "Vietnam National Secondary Student Science and Engineering Fair (ViSEF)" },
   ],
 
   certificates: [
