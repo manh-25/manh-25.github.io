@@ -14,7 +14,7 @@ const SITE = {
 
   bio: [
     "I am an undergraduate research assistant at AiTA Lab, FPT University, where I study Artificial Intelligence. My work focuses on applying deep learning to <strong>biological sequences</strong> and <strong>speech</strong>. I use DNA and protein foundation models for splice-site prediction and missense-variant pathogenicity prediction, and I also develop speaker verification models for Vietnamese.",
-    "My research journey began in biomedicine. During high school, I spent three years studying piperine nanoliposomes against cancer cells, which resulted in two journal papers and a Second Prize at the Vietnam National Science and Engineering Fair (ViSEF). At university, I moved to artificial intelligence, and my current work applies machine learning to the biological problems that first drew me to research. I am particularly interested in models that remain reliable under class imbalance, distribution shift and limited labeled data.",
+    "My research journey began in biomedicine. During high school, I spent three years studying piperine nanoliposomes against cancer cells, which resulted in two journal papers and a Second Prize at ViSEF. At university, I moved to artificial intelligence, and I am now particularly interested in models that remain reliable under class imbalance, distribution shift and limited labeled data.",
   ],
 
   interests: [
@@ -38,12 +38,12 @@ const SITE = {
 
   /* ---------------------------------------------------------------- News */
   news: [
+    { date: "Dec 2026", text: "Won <strong>Second Prize, IT Track</strong>, at the FPT University Research Festival Fall 2026 with <strong>TriMVPP</strong>." },
     { date: "Dec 2026", text: "Defended my capstone thesis <em>TriMVPP: Multi-modal Approach for Missense Variant Pathogenicity Prediction on Human Genome</em> as team leader." },
-    { date: "Dec 2026", text: "Won <strong>Second Prize, IT Track</strong>, at the FPT University Research Festival Fall 2026." },
     { date: "Nov 2026", text: "Team <strong>ForCells</strong> was named one of the <strong>Top 15 Outstanding Teams</strong> at the Stem Cell Innovation Contest 2026 (Stem Cell Institute, VNUHCM – University of Science)." },
     { date: "Nov 2026", text: "Our paper on multimodal fusion of DNA and protein foundation models for missense-variant pathogenicity was accepted at <strong>TAIMMA 2027</strong>, Kyoto, Japan." },
     { date: "Nov 2026", text: "<strong>V-FUSE</strong>, our Vietnamese speaker verification model, was accepted and presented at <strong>EAI FISAT 2026</strong> (Springer), Ho Chi Minh City, Vietnam." },
-    { date: "Oct 2026", text: "Our papers <strong>IHNSplice</strong> and <strong>HDS-ViSPSV</strong> were accepted and presented at <strong>ATC 2026</strong>, Quy Nhon, Vietnam." },
+    { date: "Oct 2026", text: "Our papers <strong>IHNSplice</strong> and <strong>HDS-ViSPSV</strong> were accepted and presented at <strong>ATC 2026</strong>, Gia Lai Province, Vietnam." },
     { date: "Aug 2026", text: "Won <strong>First Prize, IT Track</strong>, at the FPT University Research Festival Summer 2026 with <strong>V-FUSE</strong>." },
     { date: "May 2026", text: "Our benchmark of DNA foundation models for splice-site prediction was published at <strong>ECTI-CON 2026</strong> (IEEE), Chonburi, Thailand." },
     { date: "Dec 2025", text: "Finished my on-the-job training at <strong>Amazon Web Services</strong> (First Cloud Journey), where I built the frontend of the <em>AgreeMe</em> AI contract assistant." },
@@ -59,11 +59,22 @@ const SITE = {
       year: 2026, abbr: "ATC", selected: true, role: "first", presenter: true,
       title: "IHNSplice: Improving Robustness of Splice Site Prediction Under Class Imbalance via Nucleotide Transformer Embeddings and Multi-Distribution Ensemble Learning",
       authors: ["Anh Thi Minh Tran", "Quan Trung Do", "Dung Tri Nguyen", "Dat Huu Ngo", "Nguyen Doan Hieu Nguyen", "Duc Ngoc Minh Dang"],
-      venue: "2026 International Conference on Advanced Technologies for Communications (ATC 2026)",
-      venueShort: "ATC 2026, Quy Nhon, Vietnam",
-      status: "Accepted & presented",
+      venue: "2026 International Conference on Advanced Technologies for Communications (ATC 2026), IEEE, pp. 522–527",
+      venueShort: "ATC 2026 (IEEE), Gia Lai Province, Vietnam",
+      status: "Published",
       code: "https://github.com/36JungKwan/IHNSplice",
+      url: "https://ieeexplore.ieee.org/document/11835266/",
       abstract: "Splice site prediction is a fundamental task in computational genomics, yet accurate identification of splice junctions remains challenging due to complex sequence patterns and the extreme class imbalance inherent in genomic data. Although recent deep learning and foundation-model-based approaches have achieved strong performance, many suffer degradation under highly imbalanced conditions and often require computationally expensive full-model fine-tuning. To address these limitations, we propose IHNSplice, an imbalance-aware splice site prediction framework that combines the Nucleotide Transformer as a feature extractor with hard negative sampling, lightweight multilayer perceptron classification, and ensemble learning across multiple training distributions. We evaluate the framework on GENCODE and GTEx datasets under five Negative:Donor:Acceptor testing ratios, ranging from balanced condition (1:1:1) to extreme imbalance (100:1:1). Results demonstrate that IHNSplice consistently outperforms or performs comparably to current state-of-the-art methods, including SpliceAI, MMSplice, SPLAM, MaxEntScan, and SpliceTransformer. As class imbalance becomes more severe, the proposed framework maintains its effectiveness, whereas competing methods suffer substantial declines in performance.",
+      bibtex: `@inproceedings{tran2026ihnsplice,
+  title     = {IHNSplice: Improving Robustness of Splice Site Prediction Under Class Imbalance via Nucleotide Transformer Embeddings and Multi-Distribution Ensemble Learning},
+  author    = {Tran, Anh Thi Minh and Do, Quan Trung and Nguyen, Dung Tri and Ngo, Dat Huu and Nguyen, Nguyen Doan Hieu and Dang, Duc Ngoc Minh},
+  booktitle = {2026 International Conference on Advanced Technologies for Communications (ATC)},
+  pages     = {522--527},
+  publisher = {IEEE},
+  address   = {Gia Lai Province, Vietnam},
+  year      = {2026},
+  doi       = {10.1109/ATC72023.2026.11835266}
+}`,
     },
     {
       id: "do2027multimodal",
@@ -94,11 +105,22 @@ const SITE = {
       myRole: "Team leader. Led the data work: a WhisperX-based language-filtering and segmentation pipeline and a 258,168-utterance Vietnamese training corpus.",
       title: "HDS-ViSPSV: A Hybrid Dual-Stream Approach to Vietnamese Speaker Verification Using Spectral and Prosodic Features",
       authors: ["Quan Trung Do", "Dat Huu Ngo", "Anh Thi Minh Tran", "Dung Tri Nguyen", "Quang Huynh Thien Nguyen", "Trung Nguyen Quoc"],
-      venue: "2026 International Conference on Advanced Technologies for Communications (ATC 2026)",
-      venueShort: "ATC 2026, Quy Nhon, Vietnam",
-      status: "Accepted & presented",
+      venue: "2026 International Conference on Advanced Technologies for Communications (ATC 2026), IEEE, pp. 308–313",
+      venueShort: "ATC 2026 (IEEE), Gia Lai Province, Vietnam",
+      status: "Published",
       code: "https://github.com/36JungKwan/SpeakerVeri_ECAPA",
+      url: "https://ieeexplore.ieee.org/document/11835193/",
       abstract: "This paper investigates text-independent speaker verification (SV) for Vietnamese, a tonal language where standard spectral representations often miss crucial fundamental frequency and prosodic variations. Additionally, duration mismatch frequently degrades SV performance on short utterances. To address these challenges, we propose the Hybrid Dual-Stream Vietnamese Spectral and Prosodic Speaker Verification (HDS-ViSPSV) framework, which integrates ECAPA-TDNN global spectral representations with fine-grained acoustic cues (mel-frequency band energies and fundamental frequency) via multiple fusion strategies. Experiments reveal that integrating these otherwise inadequate standalone prosodic features with deep spectral features significantly improves accuracy. Under unconstrained conditions, a Concatenation variant achieves an Equal Error Rate (EER) of 2.86% on a pure Vietnamese subset. Crucially, a dynamic Cross-Attention mechanism provides high stability against duration constraints, maintaining an EER of 4.25% even on severely truncated 3-second utterances.",
+      bibtex: `@inproceedings{do2026hdsvispsv,
+  title     = {HDS-ViSPSV: A Hybrid Dual-Stream Approach to Vietnamese Speaker Verification Using Spectral and Prosodic Features},
+  author    = {Do, Quan Trung and Ngo, Dat Huu and Tran, Anh Thi Minh and Nguyen, Dung Tri and Nguyen, Quang Huynh Thien and Nguyen Quoc, Trung},
+  booktitle = {2026 International Conference on Advanced Technologies for Communications (ATC)},
+  pages     = {308--313},
+  publisher = {IEEE},
+  address   = {Gia Lai Province, Vietnam},
+  year      = {2026},
+  doi       = {10.1109/ATC72023.2026.11835193}
+}`,
     },
     {
       id: "nguyen2026benchmarking",
@@ -169,12 +191,11 @@ const SITE = {
       title: "TriMVPP: Tri-Modal Variant Pathogenicity Predictor",
       kind: "Capstone thesis", role: "Team leader", date: "Jul 2026 – Dec 2026",
       tags: ["Bioinformatics", "Multimodal", "Cross-attention", "Web deployment"],
-      summary: "A predictor of whether a missense variant causes disease. It fuses DNA embeddings (NTv1-500M), protein embeddings (ESM-1b 650M) and 28 biological features with three-way cross-attention.",
+      summary: "A predictor of whether a missense variant causes disease, fusing DNA (NTv1-500M) and protein (ESM-1b) embeddings with 28 biological features through cross-attention.",
       bullets: [
-        "Ranked first of 21 methods on all five metrics on the Held-out Test and ClinVar HQ sets (MCC 0.837 and 0.881), and third on ProteinGym (MCC 0.681)",
-        "Chose the design from 31 fusion and classifier configurations, with training, validation and test variants on different chromosomes so no test data leaks into training",
-        "Deployed as a web system for single-variant and batch prediction, with integrated-gradients attributions and attention maps",
-        "Supervised by Assoc. Prof. Duc Ngoc Minh Dang and Dr. Tien Huu Do, in collaboration with the Computational Biology & Bioinformatics Lab, Sungkyunkwan University",
+        "Ranked first of 21 methods on the Held-out Test and ClinVar HQ sets (MCC 0.837 and 0.881)",
+        "Deployed as a web system for single-variant and batch prediction, with attribution and attention maps",
+        "Second Prize, IT Track, FPT University Research Festival Fall 2026",
       ],
       links: {},
     },
@@ -182,8 +203,11 @@ const SITE = {
       title: "TrekLink: Off-Grid Communication Mesh",
       kind: "Project", role: "Developer", date: "Jan 2026 – Present",
       tags: ["Mesh networking", "LoRa", "Meshtastic"],
-      summary: "An off-grid communication mesh built on Meshtastic, for keeping in touch where there is no cellular or internet coverage.",
-      bullets: [],
+      summary: "An off-grid messaging network built on Meshtastic, so groups on treks and in remote areas can stay in touch where there is no cellular or internet coverage.",
+      bullets: [
+        "Low-power LoRa radio nodes relay messages to each other, extending range hop by hop",
+        "Works without phone signal, Wi-Fi or a central server",
+      ],
       links: {},
     },
     {
@@ -272,7 +296,7 @@ const SITE = {
   /* --------------------------------------------------------------- Awards
      kind: "prize" | "honor" | "scholarship"  (sets the label on the Awards page) */
   awards: [
-    { year: 2026, date: "Dec 2026", kind: "prize", title: "Second Prize, IT Track", org: "FPT University HCMC Research Festival, Fall 2026" },
+    { year: 2026, date: "Dec 2026", kind: "prize", title: "Second Prize, IT Track", org: "FPT University HCMC Research Festival, Fall 2026", note: "For TriMVPP, missense-variant pathogenicity prediction (capstone thesis)" },
     { year: 2026, date: "Nov 2026", kind: "prize", title: "Top 15 Outstanding Teams", org: "Stem Cell Innovation Contest 2026, Stem Cell Institute, VNUHCM – University of Science", note: "Team ForCells" },
     { year: 2026, date: "Aug 2026", kind: "prize", title: "First Prize, IT Track", org: "FPT University HCMC Research Festival, Summer 2026", note: "For V-FUSE, Vietnamese speaker verification" },
     { year: 2026, date: "2026", kind: "honor", title: "Honorable Student", org: "FPT University, Spring 2026 and Summer 2026" },
