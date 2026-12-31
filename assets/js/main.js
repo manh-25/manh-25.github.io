@@ -308,7 +308,6 @@
             ${SITE.links.scholar ? ` · <a href="${esc(SITE.links.scholar)}">Google Scholar</a>` : ""}
             ${SITE.links.orcid ? ` · <a href="${esc(SITE.links.orcid)}">ORCID ${esc(SITE.links.orcid.split("/").pop())}</a>` : ""}</p>
         </div>
-        <button class="btn no-print" onclick="window.print()">Save as PDF</button>
       </header>
 
       <section class="cv-section"><h2 class="section-title">Education</h2>
