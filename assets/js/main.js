@@ -93,7 +93,6 @@
     const badges = [
       p.role === "first" ? '<span class="badge badge-accent">First author</span>' : "",
       p.presenter ? '<span class="badge badge-accent">Presenter</span>' : "",
-      p.lead ? '<span class="badge badge-accent">Team leader</span>' : "",
       p.status ? `<span class="badge">${esc(p.status)}</span>` : "",
     ].join("");
     const btn = (label, attrs) => `<a class="pub-btn" ${attrs}>${label}</a>`;
@@ -111,7 +110,6 @@
           <div class="pub-authors">${authors}</div>
           <div class="pub-venue"><em>${esc(p.venue)}</em></div>
           ${p.award ? `<div class="pub-award"><span class="award-label">Award</span>${esc(p.award)}</div>` : ""}
-          ${p.myRole ? `<div class="pub-award"><span class="award-label role-label">My role</span>${esc(p.myRole)}</div>` : ""}
           <div class="pub-badges">${badges}</div>
           <div class="pub-buttons">${buttons}</div>
           ${p.abstract ? `<div class="pub-panel" data-panel="abs" hidden><p>${esc(p.abstract)}</p></div>` : ""}

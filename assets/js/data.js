@@ -101,8 +101,7 @@ const SITE = {
     },
     {
       id: "do2026hdsvispsv",
-      year: 2026, abbr: "ATC", selected: false, role: "co", lead: true,
-      myRole: "Team leader. Led the data work: a WhisperX-based language-filtering and segmentation pipeline and a 258,168-utterance Vietnamese training corpus.",
+      year: 2026, abbr: "ATC", selected: false, role: "co",
       title: "HDS-ViSPSV: A Hybrid Dual-Stream Approach to Vietnamese Speaker Verification Using Spectral and Prosodic Features",
       authors: ["Quan Trung Do", "Dat Huu Ngo", "Anh Thi Minh Tran", "Dung Tri Nguyen", "Quang Huynh Thien Nguyen", "Trung Nguyen Quoc"],
       venue: "2026 International Conference on Advanced Technologies for Communications (ATC 2026), IEEE, pp. 308–313",

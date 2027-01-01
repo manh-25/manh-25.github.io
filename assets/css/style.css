@@ -254,8 +254,6 @@ section { margin-top: 76px; }
   background-size: 100% 2px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 1px;
 }
 .pub-venue { font-size: .9rem; color: var(--muted); margin-top: 2px; }
-.award-label.role-label { background: var(--peri); }
-[data-theme="dark"] .award-label.role-label { color: #14152a; }
 .pub-award { display: flex; align-items: baseline; gap: 10px; font-size: .9rem; margin-top: 8px; font-weight: 500; }
 .award-label {
   flex: none; padding: 3px 8px; border-radius: 999px; background: var(--coral); color: #fff;
