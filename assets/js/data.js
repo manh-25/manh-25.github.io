@@ -14,7 +14,7 @@ const SITE = {
 
   bio: [
     "I am an undergraduate research assistant at AiTA Lab, FPT University, where I study Artificial Intelligence. My work focuses on applying deep learning to <strong>biological sequences</strong> and <strong>speech</strong>. I use DNA and protein foundation models for splice-site prediction and missense-variant pathogenicity prediction, and I also develop speaker verification models for Vietnamese.",
-    "My research journey began in biomedicine. During high school, I spent three years studying piperine nanoliposomes against cancer cells, which resulted in two journal papers and a Second Prize at ViSEF. At university, I moved to artificial intelligence, and I am now particularly interested in models that remain reliable under class imbalance, distribution shift and limited labeled data.",
+    "My research journey began in biomedicine. During high school, I studied piperine nanoliposomes against cancer cells, which resulted in two journal papers and a Second Prize at ViSEF. At university, I moved to artificial intelligence, and I am now particularly interested in models that remain reliable under class imbalance, distribution shift and limited labeled data.",
   ],
 
   interests: [
